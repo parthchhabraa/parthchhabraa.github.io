@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parth Chhabra</title>
+<meta name="description" content="Parth Chhabra, a builder from Udaipur working where hardware meets software: rocket avionics, robot arms, a home server running his own apps. Class of 2027, headed for engineering in the UK.">
+<meta property="og:title" content="Parth Chhabra">
+<meta property="og:description" content="Hardware that talks to software. 26 builds from 2022 to 2026.">
+<meta property="og:image" content="https://parthchhabraa.github.io/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/markdown" href="llms.txt" title="Plain-text portfolio for AI tools">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* VOICE: a person first, builds second. Direct, warm, exact.
+   IDEA: the home page is the opening sheet of a drawing set: title block, a hanging arm that watches you, then the story in plain lines.
+   PICTURE: the line-drawn desk arm hangs from the top of the hero and turns its camera head toward your cursor.
+   COLOUR and TYPE: same night palette as the film: ink #0b0f10, ivory #e6e1d3, vermilion #e4572e. Big Shoulders Display, Schibsted Grotesk, IBM Plex Mono.
+   LAYOUT: sticky title bar, hero with the arm on the right, then Now, About, Journey, Selected builds, the film, Toolbox, Contact. */
+:root{color-scheme:dark;--bg:#0b0f10;--ink:#e6e1d3;--soft:#c9c4b6;--dim:#8b9394;--rule:#2a3336;--acc:#e4572e;--paper:#efeadf;
+--disp:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,Consolas,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:0;padding:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h2{font:800 clamp(40px,6vw,76px)/.9 var(--disp);text-transform:uppercase;margin:0 0 28px;text-wrap:balance}
+.lead{max-width:62ch;color:var(--soft);margin:0 0 32px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 18px;border:1px solid var(--ink);font:500 13px var(--mono);text-decoration:none}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#0b0f10}
+.btn b{font-weight:500;color:var(--acc)}.btn.acc b{color:#0b0f10;opacity:.7}
+.sk{background:#1a2124;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:#050708;border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top)}
+.top .in{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);height:60px;display:flex;align-items:center;gap:22px}
+.brand{font:800 22px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand span{color:var(--acc)}
+.top nav{display:flex;gap:20px}
+.top nav a{font:500 13px var(--mono);color:var(--dim);text-decoration:none;white-space:nowrap;padding:12px 0}
+.top .btn{min-height:40px;padding:0 14px;font-size:12px;white-space:nowrap}
+@media (max-width:860px){.top nav{display:none}}
+</style>
+<header class="top"><div class="in">
+  <a class="brand" href="#top">Parth <span>Chhabra</span></a>
+  <nav aria-label="Sections"><a href="#now">Now</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#builds">Builds</a><a href="#contact">Contact</a></nav>
+  <a class="btn acc" href="builds/">The Builds <b>Film</b></a>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:min(86svh,860px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.hero .txt{align-self:center;padding:56px 0;position:relative;z-index:2}
+.kick{font:500 12px/1 var(--mono);color:var(--acc);margin:0 0 18px}
+.hero h1{font:900 clamp(76px,12vw,176px)/.82 var(--disp);text-transform:uppercase;margin:0 0 26px;letter-spacing:.005em}
+.hero h1 span{color:var(--acc)}
+.hero .sub{font-size:clamp(19px,1.9vw,24px);line-height:1.38;max-width:30ch;margin:0 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.art{position:relative;min-height:420px;margin:0}
+.art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art .sk{position:absolute;left:32%;right:32%;top:8%;bottom:26%}
+.art figcaption{position:absolute;right:0;bottom:22px;max-width:270px;font:400 12px/1.5 var(--mono);color:var(--dim);text-align:right}
+.art figcaption b{color:var(--acc);font-weight:500}
+.strip{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.strip .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.strip div{padding:16px 16px 18px 0}
+.strip div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.strip strong{display:block;font:800 clamp(30px,3.6vw,46px)/1 var(--disp);color:var(--acc)}
+.strip span{font:400 13px/1.35 var(--mono);color:var(--dim)}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero .txt{padding:20px 0 8px;order:2}.art{min-height:340px;order:1}.art figcaption{display:none}.strip .in{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(3){border-left:0;padding-left:0}.strip div:nth-child(n+3){border-top:1px solid var(--rule)}}
+</style>
+<main id="top">
+<section class="hero" aria-label="Introduction">
+  <div class="txt">
+    <p class="kick">Udaipur, India  ·  Class of 2027</p>
+    <h1>Parth<br><span>Chhabra</span></h1>
+    <p class="sub">I build hardware that talks to software: rocket avionics, robot arms, wearables, and a home server that runs a dozen of my own apps.</p>
+    <div class="ctas"><a class="btn acc" href="builds/">Watch The Builds <b>2 min film</b></a><a class="btn" href="#about">About me</a></div>
+  </div>
+  <figure class="art"><div class="sk" id="artsk" aria-hidden="true"></div><canvas id="arm" aria-label="A line drawing of my desk arm, turning its camera head toward your cursor"></canvas>
+    <figcaption><b>Live</b>  A line drawing of the arm above my desk. Like the real one, it turns its head to watch you. Move your cursor.</figcaption></figure>
+</section>
+<div class="strip"><div class="in">
+  <div><strong>26</strong><span>builds, 2022 to 2026</span></div>
+  <div><strong>1</strong><span>home server running most of them</span></div>
+  <div><strong>1st</strong><span>district and state, DST contest 2024</span></div>
+  <div><strong>DG</strong><span>Rajasthan Youth Conference</span></div>
+</div></div>
+
+<style>
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+.now ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.now li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.now li span{font:500 13px var(--mono);color:var(--acc);padding-top:3px}
+.now li b{display:block;font:700 24px/1.05 var(--disp);text-transform:uppercase;margin-bottom:4px;letter-spacing:.01em}
+.now li p{margin:0;color:var(--soft)}
+.stamp{font:400 12px var(--mono);color:var(--dim)}
+@media (max-width:760px){.now{grid-template-columns:minmax(0,1fr);gap:8px}.now li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band" id="now">
+  <div class="now">
+    <div><h2>Now</h2><p class="stamp">Updated December 2026</p></div>
+    <ul>
+      <li><span>Studying</span><div><b>Class 12 and JEE Main</b><p>CBSE board exams in February and March 2027, JEE Main Session 1 in January. Physics, Chemistry and Maths, plus Music and Painting.</p></div></li>
+      <li><span>Applying</span><div><b>Engineering in the UK</b><p>Electrical, electronic and robotic engineering with a placement year. Conditional offer for BEng Robotic Engineering at the University of Essex.</p></div></li>
+      <li><span>Building</span><div><b>Three things on my desk</b><p>A new head for the desk arm, Antara's public web launch, and the first custom circuit board for my Anamnis pendant.</p></div></li>
+      <li><span>Leading</span><div><b>Rajasthan Youth Conference</b><p>Director General since July 2026. All of the conference's technology and every vendor negotiation.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:start}
+.about .big{font:700 clamp(30px,3.4vw,44px)/1.08 var(--disp);margin:0 0 26px;text-wrap:balance}
+.about p{color:var(--soft);margin:0 0 16px}
+.about p strong{color:var(--ink);font-weight:600}
+.side{border-top:1px solid var(--ink)}
+.side div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--rule);padding:13px 0;font-size:15px;line-height:1.45}
+.side span{font:500 12px var(--mono);color:var(--dim);padding-top:2px}
+@media (max-width:860px){.about{grid-template-columns:minmax(0,1fr);gap:32px}.side div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band" id="about">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p class="big">I like the exact point where code reaches into the physical world and moves something.</p>
+      <p>My first real build, in 2022, was a robotic arm you could talk to. It won an INSPIRE Award and it hooked me. Since then I have built a flight computer that steers a model rocket's thrust, a contactless solar panel cleaner for places short of water, an ionic wind thruster, and a four-joint arm that hangs above my desk and watches the room.</p>
+      <p>At some point the projects started sharing a brain. I set up <strong>draftsmanbrain</strong>, an Ubuntu server at home, and now most of what I make plugs into it: a dictation app, a VPN with its own console, a local AI that learns from books, a money app for teenagers, and the touchscreen on my desk.</p>
+      <p>I want to study electronic and robotic engineering because avionics showed me the part I love most: hardware and software meeting on one small board. Long term, I want to start a hardware company and, one day, a factory.</p>
+      <p>I build with AI coding tools and treat them like a fast junior engineer: useful, and always checked. More than once I have caught one inventing numbers, and checking its work is now part of how I build.</p>
+      <p>Outside of builds I play guitar, swim, speak in public, and run conferences.</p>
+    </div>
+    <div class="side">
+      <div><span>School</span>Delhi Public School, Udaipur. Class 12, CBSE.</div>
+      <div><span>Recognition</span>INSPIRE Award 2022. INSPIRE nomination 2024. 1st at district and state level, DST Science Project and Model Contest 2024, selected for national level. 1st, Pacifest Tech Fest. CBSE Regional Science Fair.</div>
+      <div><span>Copyright</span>Quantum Flow Algorithm: A Novel Paradigm for Data Compression. Granted 23 March 2026.</div>
+      <div><span>Leadership</span>Director General, Rajasthan Youth Conference. DPSUMUN 2024 Secretariat. Co-built YLCMUN. Head of Avionics, XDS Aerospace.</div>
+      <div><span>English</span>IELTS Academic, band 7.0 overall (November 2026).</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:118px;top:6px;bottom:6px;width:1px;background:var(--rule)}
+.tl li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:36px;padding:0 0 30px;position:relative}
+.tl li::after{content:"";position:absolute;left:113px;top:9px;width:9px;height:9px;background:var(--bg);border:1.5px solid var(--ink)}
+.tl li.k::after{background:var(--acc);border-color:var(--acc)}
+.tl .y{font:800 34px/1 var(--disp)}
+.tl b{display:block;font:700 22px/1.1 var(--disp);text-transform:uppercase;margin:3px 0 6px;letter-spacing:.01em}
+.tl p{margin:0;color:var(--soft);max-width:64ch}
+@media (max-width:600px){.tl::before{left:70px}.tl li{grid-template-columns:70px minmax(0,1fr);gap:24px}.tl li::after{left:65px}.tl .y{font-size:26px}}
+</style>
+<section class="band" id="journey">
+  <h2>Journey</h2>
+  <ol class="tl">
+    <li class="k"><span class="y">2022</span><div><b>A robot arm that listens</b><p>Voice-controlled arm with an Arduino, servos and 3D-printed joints. INSPIRE Award.</p></div></li>
+    <li><span class="y">2023</span><div><b>Rocketry and the RYC</b><p>Co-founded XDS Aerospace and led avionics on ELSA-X, a thrust-vectoring flight computer. Joined the Rajasthan Youth Conference as VP and Head of Technology.</p></div></li>
+    <li class="k"><span class="y">2024</span><div><b>First at district and state</b><p>ELSA-X placed first at district and state level in the DST Science Project and Model Contest and was selected for the national level. INSPIRE nomination for the solar panel cleaner. First at Pacifest Tech Fest. DPSUMUN Secretariat.</p></div></li>
+    <li><span class="y">2025</span><div><b>A server of my own</b><p>Built draftsmanbrain, StosOS for the Raspberry Pi and MatterID for conference operations, and filed a copyright for Quantum Flow.</p></div></li>
+    <li class="k"><span class="y">2026</span><div><b>Director General, and twenty more builds</b><p>Copyright granted in March. Director General of the RYC from July. The desk arm, Antara, Murmur, Ferry, Grimoire, Mirage, Marquee and the Anamnis pendant. First university offer in November.</p></div></li>
+    <li><span class="y">2027</span><div><b>Engineering, United Kingdom</b><p>Next chapter, with a placement year.</p></div></li>
+  </ol>
+</section>
+
+<style>
+.feat{border-top:1px solid var(--ink)}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;padding:36px 0;border-bottom:1px solid var(--rule);align-items:center;text-decoration:none}
+.fr:nth-child(even) .pl{order:2}
+.pl{background:var(--paper);padding:clamp(10px,1.6vw,18px);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pl.ph{background:#141a1d;padding:0}
+.pl img{display:block;width:100%;height:100%;object-fit:contain}
+.pl.ph img{object-fit:cover}
+.fr .n{font:500 12px var(--mono);color:var(--acc)}
+.fr h3{font:800 clamp(38px,4.6vw,62px)/.9 var(--disp);text-transform:uppercase;margin:8px 0 12px}
+.fr p{margin:0 0 14px;color:var(--soft);max-width:52ch}
+.fr .go{font:500 13px var(--mono);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+.badge{display:inline-block;font:500 11px var(--mono);padding:2px 7px;border:1px solid var(--rule);color:var(--dim);margin-left:10px}
+.badge.run{border-color:var(--acc);color:var(--acc)}
+@media (max-width:760px){.fr{grid-template-columns:minmax(0,1fr);gap:18px}.fr:nth-child(even) .pl{order:0}}
+</style>
+<section class="band" id="builds">
+  <h2>Selected builds</h2>
+  <p class="lead">Six of the twenty-six. Each opens its full case file inside the film: how it works, the drawings, real screens where they exist, and what broke.</p>
+  <div class="feat" id="feat"></div>
+</section>
+
+<style>
+.film{background:#050708;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.film .band{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.film svg{width:100%;height:auto;display:block}
+.film p{color:var(--soft);max-width:48ch}
+@media (max-width:760px){.film .band{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="film" aria-label="The Builds film">
+  <div class="band">
+    <div>
+      <p class="kick">a parthchhabra production</p>
+      <h2>All twenty-six, as a film</h2>
+      <p>Scroll to roll it. Four reels, each build a 3D line drawing that draws itself as the camera arrives, with live callouts, a map of how everything connects, and an index you can filter by what is finished, running or still a plan.</p>
+      <p style="margin-top:22px"><a class="btn acc" href="builds/">Roll the film <b>2 min</b></a></p>
+    </div>
+    <svg viewBox="0 0 520 300" aria-hidden="true">
+      <g fill="none" stroke="#5f6a6c" stroke-width="1.2"><rect x="10" y="20" width="500" height="260"/><line x1="0" y1="20" x2="520" y2="20"/><line x1="0" y1="280" x2="520" y2="280"/></g>
+      <g fill="none" stroke="#5f6a6c" id="holes"></g>
+      <g fill="none" stroke="#e6e1d3" stroke-width="1.2"><rect x="40" y="52" width="140" height="196"/><rect x="190" y="52" width="140" height="196"/><rect x="340" y="52" width="140" height="196"/>
+      <path d="M110 70 L96 108 L124 108 Z"/><rect x="96" y="108" width="28" height="90"/><path d="M104 198 L100 222 L120 222 L116 198" stroke="#e4572e"/>
+      <line x1="210" y1="70" x2="310" y2="70"/><path d="M262 70 L262 96 L284 140 L272 176"/><rect x="258" y="176" width="28" height="22" stroke="#e4572e"/>
+      <circle cx="410" cy="150" r="46"/><circle cx="410" cy="150" r="54" stroke="#e4572e"/><rect x="392" y="122" width="36" height="20"/><rect x="386" y="160" width="48" height="16"/></g>
+      <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#8b9394"><text x="44" y="242">01 ELSA-X</text><text x="194" y="242">05 DESK ARM</text><text x="344" y="242">07 ANAMNIS</text></g>
+    </svg>
+  </div>
+</section>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--ink)}
+.tools div{padding:16px 0;border-bottom:1px solid var(--rule)}
+.tools b{display:block;font:500 12px var(--mono);color:var(--acc);margin-bottom:6px}
+.tools p{margin:0;color:var(--soft);font-size:15px}
+@media (max-width:760px){.tools{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="toolbox">
+  <h2>Toolbox</h2>
+  <div class="tools">
+    <div><b>Boards</b><p>ESP32 family, Raspberry Pi 4 and Zero W, Arduino</p></div>
+    <div><b>Parts</b><p>Servos, IMUs, MEMS and analog mics, OLEDs, LiPo power</p></div>
+    <div><b>Making</b><p>Custom PCBs, soldering, Ender 3 printing, CadQuery, Fusion 360</p></div>
+    <div><b>Languages</b><p>Python, C++, Swift, JavaScript, TypeScript</p></div>
+    <div><b>Software</b><p>React, Next.js, FastAPI, SwiftUI, Metal, three.js, Firebase</p></div>
+    <div><b>Infrastructure</b><p>Ubuntu, Docker, systemd, Tailscale, WireGuard, Ollama, Whisper</p></div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;border-top:1px solid var(--ink);padding-top:28px}
+.contact code{font:400 17px var(--mono);user-select:all;overflow-wrap:anywhere}
+.cbtn{min-height:44px;padding:0 14px;border:1px solid var(--rule);font:500 12px var(--mono);margin-top:12px}
+.links{list-style:none;margin:18px 0 0;padding:0}
+.links li{border-bottom:1px solid var(--rule)}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:12px 0;text-decoration:none;font:500 14px var(--mono);min-height:44px}
+.links a span{color:var(--dim);font-weight:400}
+details{border-top:1px solid var(--rule);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font:500 13px var(--mono);min-height:24px}
+details p{color:var(--dim);font-size:15px;max-width:68ch}
+.colo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font:400 12px var(--mono);color:var(--dim);padding-top:36px}
+@media (max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact">
+  <h2>Say hello</h2>
+  <div class="contact">
+    <div>
+      <p class="lead" style="margin-bottom:14px">For admissions, collaborations, or questions about any build.</p>
+      <code id="mail">parthchhabra6112@gmail.com</code><br>
+      <button class="cbtn" id="copy" type="button">Copy email</button>
+      <ul class="links">
+        <li><a href="https://github.com/parthchhabraa">GitHub <span>github.com/parthchhabraa</span></a></li>
+        <li><a href="Parth-Chhabra-Project-Portfolio.pdf">Portfolio PDF <span>every build, two pages each</span></a></li>
+        <li><a href="llms.txt">For AI tools <span>plain-text portfolio</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <details><summary>Privacy</summary><p>This site sets no cookies, runs no analytics and sends nothing anywhere. It loads fonts from Google Fonts and the 3D library from cdnjs, which may log ordinary requests like any web server. It is hosted on GitHub Pages, which keeps standard server logs.</p></details>
+      <details><summary>Terms</summary><p>All writing, drawings and project descriptions here are Parth Chhabra's work and reflect where each build stood in December 2026. Ask before reusing any of it. Quantum Flow is a registered copyright for a written work; it is not a patent and its performance has not been validated. Projects marked as plans or concepts have not been built.</p></details>
+    </div>
+  </div>
+  <div class="colo"><span>Parth Chhabra, Udaipur</span><span>a parthchhabra production</span></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$('#holes').innerHTML=Array.from({length:12},(_,i)=>`<rect x="${22+i*40}" y="28" width="12" height="12"/><rect x="${22+i*40}" y="260" width="12" height="12"/>`).join('');
+
+const FEAT=[
+ {n:'01',name:'ELSA-X',slug:'elsa-x',img:'fig/01-1.svg',st:'Finished',t:'A flight computer that keeps a model rocket upright by steering its thrust. First at district and state level, selected for nationals.'},
+ {n:'05',name:'Desk Servo Arm',slug:'desk-servo-arm',img:'img/arm_hero.jpg',ph:1,st:'In progress',t:'Four joints hanging from my shelf, a 200 Hz motion loop on an ESP32, a camera head and a browser studio for animating it.'},
+ {n:'10',name:'draftsmanbrain',slug:'draftsmanbrain',img:'fig/10-1.svg',st:'Running',t:'The Ubuntu server at home that runs most of what I build, reached over Tailscale and never port-forwarded.'},
+ {n:'15',name:'Antara',slug:'antara',img:'img/antara_social.jpg',ph:1,st:'In progress',t:'A money app for Indian teens that learns where the money actually goes, trained on a survey we ran ourselves.'},
+ {n:'16',name:'VantageCore AI',slug:'vantagecore-ai',img:'fig/16-2.svg',st:'Running',t:'A paper-trading lab where three AI personas argue before every trade. It lost 92.82% before I fixed it, then made money.'},
+ {n:'07',name:'Anamnis',slug:'anamnis',img:'fig/07-1.svg',st:'In progress',t:'A glowing 32 mm pendant that records the day, streams it to my server and turns it into searchable notes.'}];
+$('#feat').innerHTML=FEAT.map(f=>`<a class="fr" href="builds/#${f.slug}"><div class="pl ${f.ph?'ph':''}"><img src="${f.img}" alt="${esc(f.name)}"></div><div><span class="n">Build ${f.n}<span class="badge ${f.st==='Running'?'run':''}">${f.st}</span></span><h3>${esc(f.name)}</h3><p>${esc(f.t)}</p><span class="go">Open the case file</span></div></a>`).join('');
+
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#mail').textContent);e.target.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents($('#mail'));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent='Selected, press copy'}};
+
+(function(){
+  const sk=$('#artsk');
+  if(typeof THREE==='undefined'){sk.remove();return}
+  const cv=$('#arm');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){sk.remove();return}
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,100);
+  const INK=new THREE.LineBasicMaterial({color:0xe6e1d3}),DIM=new THREE.LineBasicMaterial({color:0x5f6a6c}),ACC=new THREE.LineBasicMaterial({color:0xe4572e});
+  const TAU=Math.PI*2;
+  class L{constructor(){this.a=[]}s(p,q){this.a.push(p[0],p[1],p[2],q[0],q[1],q[2]);return this}poly(ps,c){for(let i=0;i<ps.length-1;i++)this.s(ps[i],ps[i+1]);if(c)this.s(ps[ps.length-1],ps[0]);return this}
+    circ(c,r,ax='y',n=32){const ps=[];for(let i=0;i<=n;i++){const t=i/n*TAU,u=Math.cos(t)*r,v=Math.sin(t)*r;ps.push(ax==='y'?[c[0]+u,c[1],c[2]+v]:ax==='z'?[c[0]+u,c[1]+v,c[2]]:[c[0],c[1]+u,c[2]+v])}return this.poly(ps)}
+    box(c,w,h,d){const [x,y,z]=c,X=w/2,Y=h/2,Z=d/2,p=[[-X,-Y,-Z],[X,-Y,-Z],[X,Y,-Z],[-X,Y,-Z],[-X,-Y,Z],[X,-Y,Z],[X,Y,Z],[-X,Y,Z]].map(q=>[q[0]+x,q[1]+y,q[2]+z]);[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>this.s(p[i],p[j]));return this}
+    m(mat){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.a,3));const o=new THREE.LineSegments(g,mat);o.userData.n=this.a.length/3;return o}}
+  const G=()=>new THREE.Group(),root=G();scene.add(root);
+  const sh=new L();sh.box([0,4.3,0],6,.28,3.4);for(let i=-3;i<=2.6;i+=.5)sh.s([i,4.44,-1.7],[i+.3,4.75,-1.7]);root.add(sh.m(DIM));
+  const yaw=G();yaw.position.y=4.16;root.add(yaw);const y1=new L();y1.circ([0,-.28,0],.46,'y',24).circ([0,0,0],.46,'y',24);for(let i=0;i<8;i++){const t=i/8*TAU;y1.s([Math.cos(t)*.46,0,Math.sin(t)*.46],[Math.cos(t)*.46,-.28,Math.sin(t)*.46])}yaw.add(y1.m(INK));
+  const s=G();s.position.y=-.6;yaw.add(s);const a1=new L();a1.circ([0,0,0],.34,'z',20).box([0,-1.15,0],.48,2.3,.52);s.add(a1.m(INK));
+  const e=G();e.position.y=-2.3;s.add(e);const a2=new L();a2.circ([0,0,0],.28,'z',20).box([0,-1,0],.36,2,.4);e.add(a2.m(INK));
+  const h=G();h.position.y=-2;e.add(h);const hd=new L();hd.box([0,-.55,0],1.15,.86,.86).box([0,-.12,0],.5,.1,.5);h.add(hd.m(INK));
+  const cmr=new L();cmr.circ([0,-.55,.44],.22,'z',24).circ([0,-.55,.44],.1,'z',16).s([-.3,-.95,.44],[-.18,-.95,.44]);h.add(cmr.m(ACC));
+  const beam=new L();beam.s([0,-.55,.44],[0,-.55,3.4]);h.add(beam.m(new THREE.LineBasicMaterial({color:0xe4572e,transparent:true,opacity:.35})));
+  const all=[];root.traverse(o=>{if(o.isLineSegments)all.push(o)});
+  const pt={x:.4,y:.1,tx:.4,ty:.1};let lastMove=-1e9;
+  addEventListener('pointermove',ev=>{const r=cv.getBoundingClientRect();pt.tx=Math.max(-1.4,Math.min(1.4,((ev.clientX-r.left)/r.width)*2-1));pt.ty=Math.max(-1.4,Math.min(1.4,((ev.clientY-r.top)/r.height)*2-1));lastMove=performance.now()},{passive:true});
+  function size(){const r=cv.getBoundingClientRect();if(!r.width)return;R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();const f=cam.aspect<.9?1.3:1;cam.position.set(2.2*f,.2,11.5*f);cam.lookAt(0,.5,0)}
+  new ResizeObserver(size).observe(cv);size();
+  let t=0,last=performance.now(),born=performance.now(),vis=true;
+  new IntersectionObserver(en=>{vis=en[0].isIntersecting}).observe(cv);
+  sk.remove();
+  function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||document.hidden)return;t+=dt;
+    const pr=RM?1:Math.min(1,(now-born)/1800);all.forEach(o=>o.geometry.setDrawRange(0,Math.floor(o.userData.n*pr/2)*2));
+    if(now-lastMove>3500&&!RM){pt.tx=Math.sin(t*.35)*.7;pt.ty=Math.sin(t*.5)*.3}
+    pt.x+=(pt.tx-pt.x)*Math.min(1,dt*3);pt.y+=(pt.ty-pt.y)*Math.min(1,dt*3);
+    const mo=RM?0:1;
+    yaw.rotation.y=pt.x*.9;s.rotation.z=.32+Math.sin(t*.6)*.06*mo+pt.x*.1;e.rotation.z=-.5+Math.sin(t*.7+1)*.05*mo;h.rotation.z=.18-pt.y*.25;h.rotation.x=pt.y*.45-.1;
+    R.render(scene,cam)}
+  requestAnimationFrame(frame);
+})();
+}
+</script>
+</body>
+</html>
