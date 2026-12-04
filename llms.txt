@@ -993,7 +993,7 @@ Summary:
 
 The Rajasthan Youth Conference is where my technical work meets leadership. I joined as Vice President and Head of Technology in 2023 and became Director General in July 2026. I handle all of the conference's technology and coordinate and negotiate with every vendor.
 
-As Head of Technology I built the conference's web platform for registration, attendance tracking with NFC check-in, and a forum. Beyond RYC, I was part of the DPSUMUN 2024 Secretariat, built YLCMUN with a close friend, and ran tech and data for several other MUNs.
+As Head of Technology I built the conference's web platform for registration and a forum, and the NFC check-in system: the idea and the development were both mine. Beyond RYC, I was part of the DPSUMUN 2024 Secretariat, built YLCMUN with a close friend, and ran tech and data for several other MUNs.
 
 Leadership here is practical: a vendor contract, a printed placard or a registration form that breaks on the morning of the event is my problem to fix.
 
