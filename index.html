@@ -48,14 +48,18 @@ h2{font:800 clamp(40px,6vw,76px)/.9 var(--disp);text-transform:uppercase;margin:
 .top .in{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);height:60px;display:flex;align-items:center;gap:22px}
 .brand{font:800 22px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
 .brand span{color:var(--acc)}
+.clk{font:400 12px var(--mono);color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
 .top nav{display:flex;gap:20px}
 .top nav a{font:500 13px var(--mono);color:var(--dim);text-decoration:none;white-space:nowrap;padding:12px 0}
 .top .btn{min-height:40px;padding:0 14px;font-size:12px;white-space:nowrap}
-@media (max-width:860px){.top nav{display:none}}
+.mlink{display:none;font:500 13px var(--mono);color:var(--dim);text-decoration:none;padding:12px 0}
+@media (max-width:1060px){.clk{display:none}}@media (max-width:860px){.mlink{display:inline-block}}@media (max-width:860px){.top nav{display:none}}
 </style>
 <header class="top"><div class="in">
   <a class="brand" href="#top">Parth <span>Chhabra</span></a>
-  <nav aria-label="Sections"><a href="#now">Now</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#builds">Builds</a><a href="#contact">Contact</a></nav>
+  <span class="clk" id="clk" aria-label="Local time in Udaipur">24.58°N 73.68°E</span>
+  <nav aria-label="Sections"><a href="#now">Now</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#drum">Builds</a><a href="media/">Media</a><a href="#contact">Contact</a></nav>
+  <a class="mlink" href="media/">Media</a>
   <a class="btn acc" href="builds/">The Builds <b>Film</b></a>
 </div></header>
 
@@ -63,8 +67,8 @@ h2{font:800 clamp(40px,6vw,76px)/.9 var(--disp);text-transform:uppercase;margin:
 .hero{position:relative;min-height:min(86svh,860px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 .hero .txt{align-self:center;padding:56px 0;position:relative;z-index:2}
 .kick{font:500 12px/1 var(--mono);color:var(--acc);margin:0 0 18px}
-.hero h1{font:900 clamp(76px,12vw,176px)/.82 var(--disp);text-transform:uppercase;margin:0 0 26px;letter-spacing:.005em}
-.hero h1 span{color:var(--acc)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.name{display:block;width:min(100%,620px);height:auto;margin:0 0 26px;overflow:visible;touch-action:pan-y}
 .hero .sub{font-size:clamp(19px,1.9vw,24px);line-height:1.38;max-width:30ch;margin:0 0 30px}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .art{position:relative;min-height:420px;margin:0}
@@ -84,7 +88,23 @@ h2{font:800 clamp(40px,6vw,76px)/.9 var(--disp);text-transform:uppercase;margin:
 <section class="hero" aria-label="Introduction">
   <div class="txt">
     <p class="kick">Udaipur, India  ·  Class of 2027</p>
-    <h1>Parth<br><span>Chhabra</span></h1>
+    <h1 class="vh">Parth Chhabra</h1>
+    <svg class="name" id="name" viewBox="0 0 760 330" aria-hidden="true">
+      <defs>
+        <filter id="goo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -11"/></filter>
+        <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e4572e" stroke-width="2.4"/></pattern>
+        <mask id="lq" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="330"><rect width="760" height="330" fill="#000"/><g filter="url(#goo)" fill="#fff" id="blobs"></g></mask>
+      </defs>
+      <g font-family="Big Shoulders Display, Arial Narrow, Impact, sans-serif" font-weight="900" font-size="168">
+        <text x="0" y="140" fill="#e6e1d3">PARTH</text><text x="0" y="306" fill="#e4572e">CHHABRA</text>
+        <g mask="url(#lq)">
+          <rect width="760" height="330" fill="#0b0f10"/>
+          <text x="0" y="140" fill="url(#hatch)" stroke="#e6e1d3" stroke-width="1.6">PARTH</text><text x="0" y="306" fill="url(#hatch)" stroke="#e6e1d3" stroke-width="1.6">CHHABRA</text>
+          <g stroke="#e4572e" stroke-width="1" fill="none"><line x1="0" y1="16" x2="0" y2="146"/><line x1="0" y1="152" x2="740" y2="152"/><line x1="0" y1="318" x2="740" y2="318"/></g>
+          <g font-family="IBM Plex Mono, Menlo, monospace" font-weight="400" font-size="13" fill="#e4572e"><text x="8" y="168">CAP HEIGHT 124 · BASELINE 140</text><text x="8" y="326">BUILDER · UDAIPUR · EST. 2009</text></g>
+        </g>
+      </g>
+    </svg>
     <p class="sub">I build hardware that talks to software: rocket avionics, robot arms, wearables, and a home server that runs a dozen of my own apps.</p>
     <div class="ctas"><a class="btn acc" href="builds/">Watch The Builds <b>2 min film</b></a><a class="btn" href="#about">About me</a></div>
   </div>
@@ -203,6 +223,41 @@ h2{font:800 clamp(40px,6vw,76px)/.9 var(--disp);text-transform:uppercase;margin:
 .film p{color:var(--soft);max-width:48ch}
 @media (max-width:760px){.film .band{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.drum{position:relative;height:clamp(330px,42vw,420px);perspective:1500px;overflow:hidden;touch-action:pan-y;cursor:grab;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.drum:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.pan{position:absolute;left:-80px;top:-118px;width:160px;height:216px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;text-decoration:none}
+.pan .pp{flex:1;background:var(--paper);display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+.pan .pp.ph{background:#141a1d;padding:0}
+.pan img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.pan .pp.ph img{object-fit:cover}
+.pan b{font:700 16px/1.05 var(--disp);text-transform:uppercase;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pan i{font:500 11px var(--mono);font-style:normal;color:var(--acc)}
+.dctl{display:flex;align-items:center;gap:10px;margin-top:16px}
+.dctl button{min-width:44px;height:44px;border:1px solid var(--rule);font:500 12px var(--mono);padding:0 14px}
+.dctl span{font:400 13px var(--mono);color:var(--dim);margin-left:8px}
+.dctl a{margin-left:auto}
+.press{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:32px;align-items:end;border-top:1px solid var(--ink);padding-top:22px}
+.press a.q{text-decoration:none}
+.press small{display:block;font:500 12px var(--mono);color:var(--acc);margin-bottom:6px}
+.press b{font:700 clamp(22px,2.3vw,30px)/1.02 var(--disp);text-transform:uppercase}
+@media (max-width:760px){.press{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>
+<section class="band" id="drum">
+  <h2>All twenty-six</h2>
+  <p class="lead">Every build on one drum. Drag it, flick it, or use the buttons. Tap a drawing to open its case file.</p>
+  <div class="drum" id="drum3d" tabindex="0" role="listbox" aria-label="All builds, use left and right arrow keys"><div class="ring" id="ring"></div></div>
+  <div class="dctl"><button type="button" id="dprev" aria-label="Previous build">Prev</button><button type="button" id="dnext" aria-label="Next build">Next</button><span id="dlab" aria-live="polite"></span><a class="btn" href="builds/">Open the film</a></div>
+</section>
+<section class="band" id="press" style="padding-top:0">
+  <div class="press">
+    <a class="q" href="media/"><small>Pressnote, 27 Dec 2024</small><b>Selected for the national exhibition</b></a>
+    <a class="q" href="media/"><small>Pressnote, 13 Dec 2024</small><b>First place, DST science competition</b></a>
+    <a class="btn" href="media/">All media</a>
+  </div>
+</section>
+
 <section class="film" aria-label="The Builds film">
   <div class="band">
     <div>
@@ -296,6 +351,61 @@ const FEAT=[
  {n:'16',name:'VantageCore AI',slug:'vantagecore-ai',img:'fig/16-2.svg',st:'Running',t:'A paper-trading lab where three AI personas argue before every trade. It lost 92.82% before I fixed it, then made money.'},
  {n:'07',name:'Anamnis',slug:'anamnis',img:'fig/07-1.svg',st:'In progress',t:'A glowing 32 mm pendant that records the day, streams it to my server and turns it into searchable notes.'}];
 $('#feat').innerHTML=FEAT.map(f=>`<a class="fr" href="builds/#${f.slug}"><div class="pl ${f.ph?'ph':''}"><img src="${f.img}" alt="${esc(f.name)}"></div><div><span class="n">Build ${f.n}<span class="badge ${f.st==='Running'?'run':''}">${f.st}</span></span><h3>${esc(f.name)}</h3><p>${esc(f.t)}</p><span class="go">Open the case file</span></div></a>`).join('');
+
+/* live clock, Udaipur */
+{const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});const t=()=>{$('#clk').textContent='24.58°N 73.68°E  ·  '+f.format(new Date())+' IST'};t();setInterval(t,1000)}
+
+/* liquid reveal on the name */
+{const svg=$('#name'),G=$('#blobs'),N=9,b=[];for(let i=0;i<N;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',String(78-i*5.5));G.appendChild(c);b.push({x:380,y:165})}
+ let tx=380,ty=165,last=-1e9,act=false,t=0,VW=760;
+ const fit=()=>{try{const bb=svg.querySelector('g[font-size]').getBBox();VW=Math.ceil(Math.max(bb.width,300)+8);svg.setAttribute('viewBox',`0 0 ${VW} 330`)}catch(e){}};fit();(document.fonts&&document.fonts.ready||Promise.resolve()).then(fit);
+ const to=(ev)=>{const r=svg.getBoundingClientRect();tx=(ev.clientX-r.left)/r.width*VW;ty=(ev.clientY-r.top)/r.height*330;last=performance.now()};
+ svg.addEventListener('pointermove',to,{passive:true});svg.addEventListener('pointerdown',to,{passive:true});
+ const io=new IntersectionObserver(e=>{act=e[0].isIntersecting});io.observe(svg);
+ const step=now=>{requestAnimationFrame(step);if(!act||document.hidden)return;t+=.016;
+   if(now-last>2200){tx=VW/2+Math.sin(t*.7)*VW*.4;ty=165+Math.sin(t*1.3)*110}
+   b.forEach((p,i)=>{const q=i?b[i-1]:{x:tx,y:ty},k=i?.34:.2;p.x+=(q.x-p.x)*k;p.y+=(q.y-p.y)*k;G.children[i].setAttribute('cx',p.x.toFixed(1));G.children[i].setAttribute('cy',p.y.toFixed(1))})};
+ if(!RM)requestAnimationFrame(step);else{G.children[0].setAttribute('cx','-200')}}
+
+/* the drum: all 26 builds, drag with momentum */
+fetch('data.json').then(r=>r.json()).then(D=>{
+  const ring=$('#ring'),P=D.projects,n=P.length,step=360/n,W=160,Rr=Math.round(W/2/Math.tan(Math.PI/n))+14;
+  const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  ring.innerHTML=P.map((p,i)=>{const im=p.photos[0]||p.figs[0],ph=!!p.photos[0];return `<a class="pan" role="option" href="builds/#${slug(p.name)}" style="transform:rotateY(${i*step}deg) translateZ(${Rr}px)" aria-label="${esc(p.name)}"><div class="pp ${ph?'ph':''}">${im?`<img src="${esc(im.src)}" alt="" loading="lazy" draggable="false">`:''}</div><i>${String(i+1).padStart(2,'0')}</i><b>${esc(p.name)}</b></a>`}).join('');
+  let ang=0,vel=0,drag=null,moved=0,lastT=performance.now(),idle=0;
+  const lab=()=>{const k=((Math.round(-ang/step)%n)+n)%n;$('#dlab').textContent=`${String(k+1).padStart(2,'0')} of ${n}  ·  ${P[k].name}`};
+  const dr=$('#drum3d');
+  dr.addEventListener('pointerdown',e=>{drag={x:e.clientX,t:performance.now()};moved=0;vel=0},{passive:true});
+  addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,now=performance.now(),dt=Math.max(1,now-drag.t);ang+=dx*.22;vel=dx*.22/dt*16;moved+=Math.abs(dx);drag.x=e.clientX;drag.t=now;idle=0},{passive:true});
+  addEventListener('pointerup',()=>{drag=null});addEventListener('pointercancel',()=>{drag=null});
+  dr.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
+  const nudge=d=>{vel=0;target=(Math.round(ang/step)-d)*step};let target=null;
+  $('#dprev').onclick=()=>nudge(-1);$('#dnext').onclick=()=>nudge(1);
+  dr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nudge(1)}if(e.key==='ArrowLeft'){e.preventDefault();nudge(-1)}if(e.key==='Enter'){const k=((Math.round(-ang/step)%n)+n)%n;location.href='builds/#'+slug(P[k].name)}});
+  let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(dr);
+  const tick=now=>{requestAnimationFrame(tick);const dt=Math.min(.05,(now-lastT)/1000);lastT=now;if(!vis)return;
+    if(!drag){if(target!==null){ang+=(target-ang)*Math.min(1,dt*8);if(Math.abs(target-ang)<.05){ang=target;target=null}}
+      else if(Math.abs(vel)>.02){ang+=vel*dt*60;vel*=Math.pow(.94,dt*60)}else{idle+=dt;const snap=Math.round(ang/step)*step;ang+=(snap-ang)*Math.min(1,dt*4);if(idle>3&&!RM)ang-=dt*4}}
+    ring.style.transform=`translateZ(-${Rr}px) rotateY(${ang}deg)`;lab()};
+  requestAnimationFrame(tick);
+}).catch(()=>{$('#drum').style.display='none'});
+
+/* clip-path reveals */
+if(!RM&&'IntersectionObserver' in window){const st=document.createElement('style');st.textContent='.rv{clip-path:inset(0 0 100% 0);transform:translateY(26px);transition:clip-path .9s cubic-bezier(.2,.7,.1,1),transform .9s cubic-bezier(.2,.7,.1,1)}.rv.in{clip-path:inset(0 0 0 0);transform:none}';document.head.appendChild(st);
+  const els=document.querySelectorAll('.band h2,.lead,.now li,.about .big,.side div,.tl li,.fr,.tools div,.press a,.strip div');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)})}
+
+/* hyperspace into the film */
+{const go=href=>{const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:50;background:#050708;opacity:0;transition:opacity .15s';document.body.appendChild(c);
+  const x=c.getContext('2d'),W=c.width=innerWidth*Math.min(devicePixelRatio,2),H=c.height=innerHeight*Math.min(devicePixelRatio,2),S=[...Array(420)].map(()=>({a:Math.random()*6.283,r:Math.random()*.9+.02,z:Math.random(),acc:Math.random()<.12}));
+  requestAnimationFrame(()=>c.style.opacity='1');const t0=performance.now(),D=780;let done=false;
+  const f=now=>{const u=Math.min(1,(now-t0)/D),sp=.004+u*u*.09;x.fillStyle='rgba(5,7,8,.35)';x.fillRect(0,0,W,H);x.lineCap='round';
+    S.forEach(s=>{const r0=s.r/(s.z+.02),z2=s.z-sp;const r1=s.r/(Math.max(.02,z2)+.02);s.z=z2<0?1:z2;const m=Math.min(W,H)*.5;const x0=W/2+Math.cos(s.a)*r0*m*.12,y0=H/2+Math.sin(s.a)*r0*m*.12,x1=W/2+Math.cos(s.a)*r1*m*.12,y1=H/2+Math.sin(s.a)*r1*m*.12;
+      x.strokeStyle=s.acc?'#e4572e':'#e6e1d3';x.globalAlpha=.25+u*.75;x.lineWidth=1+u*2;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()});
+    x.globalAlpha=1;if(u<1)requestAnimationFrame(f);else if(!done){done=true;location.href=href}};requestAnimationFrame(f)};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="builds/"]');if(!a||RM||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;if(e.defaultPrevented)return;e.preventDefault();go(a.getAttribute('href'))});
+ addEventListener('pageshow',ev=>{if(ev.persisted)document.querySelectorAll('canvas[style*="z-index:50"]').forEach(c=>c.remove())})}
 
 $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#mail').textContent);e.target.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents($('#mail'));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent='Selected, press copy'}};
 

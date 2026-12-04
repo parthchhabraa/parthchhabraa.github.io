@@ -282,6 +282,9 @@ details p{color:var(--dim);font-size:15px;max-width:68ch}
 .three div:first-child h4{color:var(--acc)}
 .three p{margin:0;color:#c9c4b6}
 .lab{font:500 12px var(--mono);color:var(--acc);margin:0 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+.links a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--acc);font:500 13px var(--mono);text-decoration:none}
+.links a span{color:var(--dim);font-weight:400}
 .rel{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 44px}
 .rel button{min-height:44px;padding:8px 14px;border:1px solid var(--rule);font:700 18px/1 var(--disp);text-transform:uppercase;text-align:left}
 .rel button i{font-style:normal;color:var(--acc);margin-right:8px}
@@ -331,6 +334,7 @@ const X=[
  {st:'Planned',cl:[[[0,2.8,0],'Phase map','each byte becomes a direction'],[[2.6,-2.2,0],'Interference','ranks structure over redundancy']]}];
 const EDGES=[[1,4,'n'],[4,9,'a'],[5,9,'a'],[6,11,'n'],[11,9,'a'],[7,9,'d'],[9,10,'a'],[9,12,'a'],[9,14,'a'],[9,15,'a'],[12,13,'n'],[20,21,'n'],[22,5,'n'],[23,24,'n'],[17,18,'n'],[19,6,'n'],[20,9,'d'],[2,3,'n'],[0,8,'n']];
 const STS=['Running','In progress','Finished','Planned'];
+const LINKS={0:[['elsaX2 source','https://github.com/parthchhabraa/elsax2'],['In the press','../media/']],5:[['Source','https://github.com/parthchhabraa/DraftsmanMatterDesk']],14:[['Source','https://github.com/parthchhabraa/antara'],['Live survey','https://parthchhabraa.github.io/antarasurvey/']],16:[['Source and installer','https://github.com/parthchhabraa/mirage']],17:[['Source','https://github.com/parthchhabraa/Marquee']],19:[['Source','https://github.com/parthchhabraa/WhoopLite']],20:[['Live app','https://ielts8prep.netlify.app']],23:[['Source','https://github.com/parthchhabraa/MatterID']],24:[['Press','../media/']]};
 const stc=s=>s==='Running'?'run':s==='Planned'?'plan':'';
 
 /* ---- projector sound, made live, only after a tap ---- */
@@ -376,7 +380,7 @@ function boot(){
   for(const k of ['1','2','3','4']){SC.push({t:'reel',part:+k});D.projects.forEach((p,i)=>{if(p.part==+k)SC.push({t:'proj',i,part:+k})})}
   SC.push({t:'end'});N=SC.length;
   $('#film').innerHTML=SC.map((s,k)=>`<section class="sc" data-k="${k}" style="height:100svh;scroll-snap-align:start" aria-label="Scene ${k}"></section>`).join('');
-  $('#reels').innerHTML=[1,2,3,4].map(r=>`<button data-r="${r}" aria-label="Reel ${r}: ${esc(D.parts[r])}">R${r}</button>`).join('')+'<button data-r="i" aria-label="Index">Index</button><a class="ctl home" href="../">Home</a>';
+  $('#reels').innerHTML=[1,2,3,4].map(r=>`<button data-r="${r}" aria-label="Reel ${r}: ${esc(D.parts[r])}">R${r}</button>`).join('')+'<button data-r="i" aria-label="Index">Index</button><a class="ctl home" href="../">Home</a><a class="ctl home" href="../media/">Media</a>';
   $('#track').insertAdjacentHTML('beforeend',SC.map((s,k)=>`<s class="${s.t==='reel'?'r':''}" style="left:${k/(N-1)*100}%"></s>`).join(''));
   renderIndex();measure();initGL();onScroll();
   addEventListener('scroll',onScroll,{passive:true});
@@ -477,6 +481,7 @@ function openCase(i,noHash){
   <div class="meta"><div><span>Years</span>${esc(p.years)}</div><div><span>Role</span>${esc(p.role)}</div><div><span>Status</span>${esc(p.status)}</div><div><span>Built with</span>${esc(p.stack)}</div></div>
   <div class="cols">${p.lede.map(x=>`<p>${esc(x)}</p>`).join('')}</div>
   ${p.nums.length?`<div class="nm" style="margin-bottom:40px">${p.nums.map(([v,l])=>`<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div>`:''}
+  ${(LINKS[i]||[]).length?`<div class="links">${LINKS[i].map(([t,u])=>`<a href="${esc(u)}" rel="noopener">${esc(t)} <span>${esc(u.replace(/^https?:\/\//,'').replace(/^\.\.\//,''))}</span></a>`).join('')}</div>`:''}
   <p class="lab">How it works</p><ol class="how">${p.how.map(([t,s],k)=>`<li><i>${k+1}</i><p><b>${esc(t)}</b>${esc(s)}</p></li>`).join('')}</ol>
   ${plates.length?`<p class="lab">${p.photos.length?'Drawings and real screens':'Drawings'}</p><div class="plates">${plates.map(f=>`<figure class="plate ${f.kind==='photo'?'photo':''}"><div class="pf sk"><img src="../${esc(f.src)}" alt="${esc(f.cap)}" loading="lazy"></div><figcaption>${f.kind==='fig'?`<b>Plate ${pad(i+1)}.${f.n}</b>  `:'<b>Real</b>  '}${esc(f.cap)}</figcaption></figure>`).join('')}</div>`:''}
   ${rel.length?`<p class="lab">Connected builds</p><div class="rel">${rel.map(j=>`<button data-rel="${j}"><i>${pad(j+1)}</i>${esc(D.projects[j].name)}</button>`).join('')}</div>`:''}
@@ -503,11 +508,11 @@ function initGL(){
   const ACC=new THREE.LineBasicMaterial({color:C.acc});
   const PTS=new THREE.PointsMaterial({color:C.acc,size:.09,sizeAttenuation:true});
   const TAU=Math.PI*2;
-  const PT={x:0,y:0};let drag=null,rot=[],idle=0;
+  const PT={x:0,y:0};let drag=null,rot=[],vel=[],idle=0;
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||drag){PT.x=e.clientX/innerWidth*2-1;PT.y=e.clientY/innerHeight*2-1}
-    if(drag&&drag.id===e.pointerId){const dx=e.clientX-drag.x;drag.x=e.clientX;rot[drag.k]=(rot[drag.k]||0)+dx*.009;idle=0}},{passive:true});
-  addEventListener('pointerdown',e=>{if(e.target.closest('#panel .in,.bar,#case,#after,#leader,button,a'))return;const k=Math.round(fs);if(!SC[k]||SC[k].t!=='proj')return;drag={id:e.pointerId,x:e.clientX,k}},{passive:true});
-  addEventListener('pointerup',()=>{drag=null});addEventListener('pointercancel',()=>{drag=null});
+    if(drag&&drag.id===e.pointerId){const dx=e.clientX-drag.x,now=performance.now(),dt=Math.max(8,now-drag.t);drag.x=e.clientX;drag.t=now;drag.m+=Math.abs(dx);rot[drag.k]=(rot[drag.k]||0)+dx*.009;vel[drag.k]=dx*.009/dt*1000;idle=0}},{passive:true});
+  addEventListener('pointerdown',e=>{if(e.target.closest('#panel .in,.bar,#case,#after,#leader,button,a'))return;const k=Math.round(fs);if(!SC[k]||SC[k].t!=='proj')return;drag={id:e.pointerId,x:e.clientX,t:performance.now(),k,m:0};vel[k]=0},{passive:true});
+  addEventListener('pointerup',()=>{if(drag&&drag.m<5){vel[drag.k]=(vel[drag.k]||0)+(PT.x>0?-7:7);idle=0}drag=null});addEventListener('pointercancel',()=>{drag=null});
 
   class L{constructor(){this.a=[]}
     s(p,q){this.a.push(p[0],p[1],p[2],q[0],q[1],q[2]);return this}
@@ -646,6 +651,15 @@ function initGL(){
   const POS=[],OBJ=[];
   SC.forEach((s,k)=>{const side=s.t==='proj'?(k%2?1:-1):0;POS.push(new THREE.Vector3(side*3.2,s.t==='reel'?1:Math.sin(k*1.3)*.8,-k*30))});
   SC.forEach((s,k)=>{let o;if(s.t==='proj')o=M[MAP[s.i]]();else if(s.t==='reel')o=M.reel();else o=M.mark();const w=new THREE.Group();w.add(o.g);w.position.copy(POS[k]);if(s.t!=='proj')w.position.z-=2;scene.add(w);o.w=w;OBJ.push(o)});
+  /* particle disintegration: each set piece can break into drifting points */
+  OBJ.forEach((o,i)=>{if(SC[i].t!=='proj')return;o.w.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(o.g.matrixWorld).invert(),pts0=[],v=new THREE.Vector3();
+    o.g.traverse(m=>{if(!m.isLineSegments)return;const a=m.geometry.attributes.position;if(!a)return;const M=new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld);const stepN=Math.max(1,Math.floor(a.count/500));for(let j=0;j<a.count;j+=stepN){v.fromBufferAttribute(a,j).applyMatrix4(M);pts0.push(v.x,v.y,v.z)}});
+    const n=pts0.length/3;if(!n)return;const base=new Float32Array(pts0),cur=new Float32Array(pts0),dir=new Float32Array(n*3);
+    for(let j=0;j<n;j++){const th=Math.random()*TAU,ph=Math.acos(2*Math.random()-1),r=.6+Math.random()*1.8;dir[j*3]=Math.sin(ph)*Math.cos(th)*r;dir[j*3+1]=Math.cos(ph)*r*.6+.8;dir[j*3+2]=Math.sin(ph)*Math.sin(th)*r}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(cur,3));const mat=new THREE.PointsMaterial({color:C.ink,size:.06,transparent:true,opacity:0,depthWrite:false});const P=new THREE.Points(g,mat);P.frustumCulled=false;P.visible=false;o.w.add(P);
+    o.dust={P,base,cur,dir,n,g,mat}});
+  function dust(o,dd){const d=o.dust;if(RM){d.P.visible=false;return}const s=Math.max(0,Math.min(1,(dd-.55)/1.1));if(s<=.01){d.P.visible=false;return}
+    d.P.visible=true;d.P.rotation.y=o.g.rotation.y;const e=s*s*3.2;for(let j=0;j<d.n*3;j++)d.cur[j]=d.base[j]+d.dir[j]*e;d.g.attributes.position.needsUpdate=true;d.mat.opacity=Math.min(1,s*3)*(1-s*.75)}
   /* drafting floor: long rules, sparse cross rules, a few construction lines */
   {const a=new L(),b=new L(),zEnd=-N*30-40;for(let x=-60;x<=60;x+=6)a.s([x,-3.2,24],[x,-3.2,zEnd]);for(let z=24;z>zEnd;z-=15)a.s([-60,-3.2,z],[60,-3.2,z]);
    let sd=5;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};for(let i=0;i<40;i++){const z=24+rnd()*(zEnd-24),x=-50+rnd()*100,ang=rnd()*TAU,L2=20+rnd()*40;b.s([x,-3.19,z],[x+Math.cos(ang)*L2,-3.19,z+Math.sin(ang)*L2])}
@@ -681,7 +695,9 @@ function initGL(){
     cam.position.copy(tmp);cam.lookAt(tg);
     idle+=dt;
     OBJ.forEach((o,i)=>{const dd=Math.abs(fs-i),vis=dd<2.4;o.w.visible=vis;if(!vis)return;const pr=RM?1:Math.max(0,Math.min(1,1.75-dd*1.25));draw(o,pr);o.tick(T,RM?0:dt);
-      if(rot[i]){if(!drag&&idle>2.5)rot[i]*=.97;o.w.rotation.y=rot[i]}});
+      if(!drag||drag.k!==i){const v=vel[i]||0;if(Math.abs(v)>.01){rot[i]=(rot[i]||0)+v*dt;vel[i]=v*Math.pow(.955,dt*60)}else if(idle>4&&rot[i]){rot[i]*=.985}}
+      if(rot[i])o.w.rotation.y=rot[i];
+      if(o.dust)dust(o,dd)});
     R.render(scene,cam);
     callouts();
     const sec=fs*11;$('#sTc').textContent=`00:${pad(Math.floor(sec/60))}:${pad(Math.floor(sec%60))}:${pad(Math.floor((sec%1)*24))}`;

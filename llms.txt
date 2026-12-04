@@ -1068,4 +1068,11 @@ Next step: A reference implementation, byte-for-byte round-trip tests, and compa
 - StosOS (2025): A custom desktop environment for the Raspberry Pi with smart home controls and a voice assistant. It became the starting point for MatterDesk.
 - Private event site (2026): An invite-only website for a party I organised with friends, built with React and Vite.
 
+## Press coverage
+
+- Pressnote, 27 December 2024, "DPS Udaipur Students Selected for National Exhibition": Parth Chhabra (Class 10) and Arav Singh presented the ELSA-X6 rocket stabilization model at the state-level science exhibition at the Regional Science Center, Jodhpur, on 25 December 2024; it was one of 7 of 28 models selected for the national exhibition in Mumbai. https://www.pressnote.in/Education_507796.html
+- Pressnote, 13 December 2024, "DPS Udaipur Students Win First Place in Science Competition": first place at the DST Science Project and Model Competition on 12 December 2024 with the rocket stabilization model built with Arav Singh. https://www.pressnote.in/Education_507008.html
+- DPS Udaipur on Facebook: district-level first place post. https://www.facebook.com/TheDPSUdaipur/posts/budding-scientists-of-dps-udaipur-bag-no1-position-in-district-level-science-pro/1129447815853101/
+- Media page: https://parthchhabraa.github.io/media/
+
 End of machine-readable portfolio.
